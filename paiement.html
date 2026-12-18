@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HopitalClinique - Paiement</title>
+<meta name="robots" content="noindex">
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f6fb; margin: 0; color: #222; }
+  .carte { max-width: 520px; margin: 12vh auto; background: #fff; border-radius: 12px; padding: 32px;
+           box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+  h1 { margin: 0 0 12px; font-size: 24px; color: #1f3b73; }
+  p { font-size: 16px; line-height: 1.5; }
+  .ref { color: #888; font-size: 13px; }
+  .roue { display: inline-block; width: 16px; height: 16px; border: 3px solid #c9d6f2; border-top-color: #1f6feb;
+          border-radius: 50%; animation: tour 1s linear infinite; vertical-align: -3px; margin-right: 6px; }
+  @keyframes tour { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="carte">
+  <h1 id="titre"><span class="roue"></span>Vérification du paiement…</h1>
+  <p id="texte">Un instant, nous vérifions votre paiement auprès de FedaPay.</p>
+  <p class="ref" id="ref"></p>
+</div>
+<script>
+  // ⚠️ Remplacez par l'adresse /exec de VOTRE serveur de licences (la même que dans ServeurLicencesClient.cs).
+    const SERVEUR = "https://script.google.com/macros/s/AKfycbyepNh6GAQlj1jCWqqTv53_3E41IXeECc--N2hkeN6MPPHZSIQB6qZYlLBu-laxHEkh/exec";
+
+  const reference = new URLSearchParams(location.search).get("reference") || "";
+  const titre = document.getElementById("titre"), texte = document.getElementById("texte");
+  document.getElementById("ref").textContent = reference ? "Référence : " + reference : "";
+  let essais = 0;
+
+  function afficher(t, x) { titre.textContent = t; texte.textContent = x; }
+
+  async function verifier() {
+    essais++;
+    try {
+      const reponse = await fetch(SERVEUR + "?page=statut&reference=" + encodeURIComponent(reference));
+      const etat = await reponse.json();
+      if (etat.statut === "Livree" || etat.statut === "Echouee") { afficher(etat.titre, etat.texte); return; }
+      if (essais >= 24) { afficher(etat.titre, etat.texte); return; }      // environ 2 minutes
+    } catch (e) {
+      if (essais >= 6) {
+        afficher("Paiement reçu par FedaPay",
+          "Retournez dans HopitalClinique : la licence s'installera automatiquement dès la confirmation. Vous pouvez fermer cet onglet.");
+        return;
+      }
+    }
+    setTimeout(verifier, 5000);
+  }
+
+  if (!reference) afficher("Page de paiement HopitalClinique", "Aucune référence de paiement. Retournez dans HopitalClinique.");
+  else verifier();
+</script>
+</body>
+</html>
