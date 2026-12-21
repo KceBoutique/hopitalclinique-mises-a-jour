@@ -1,10 +1,10 @@
 {
-  "version": "1.3.1",
-  "date": "2026-12-20",
+  "version": "1.3.2",
+  "date": "2026-12-21",
   "notes": "",
-  "url": "https://github.com/KceBoutique/hopitalclinique-mises-a-jour/releases/download/v1.3.1/HopitalClinique_MiseAJour_1.3.1.zip",
-  "taille": 109849247,
-  "sha256": "22c17119862c8549a34c141bcca1f7433db0f25b85d47eecc563e3b5834ba03a",
+  "url": "https://github.com/KceBoutique/hopitalclinique-mises-a-jour/releases/download/v1.3.2/HopitalClinique_MiseAJour_1.3.2.zip",
+  "taille": 109878662,
+  "sha256": "40c89ca1d09a2731a9314da3260f4463569c1746a830696f8ebc49318f4dac70",
   "obligatoire": true,
-  "signature": "H01JfzERj3mYXS+/mDn/Wv2pQZeuPldH7K5daoq2YhTvGFJlAx4gY9W0K7pVF6MtbE2Nn/pA1pXGrIS2KUWg7g=="
+  "signature": "rjpunCMQBOSmndR1WIHJ5+ZTq0emt30WGL14o0M3QneCJwNl1O1AyXgS2BABqe82KZuj1kSDJGOW9GdXYLpoyg=="
 }
